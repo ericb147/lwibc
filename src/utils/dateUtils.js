@@ -108,11 +108,21 @@ function parseCalendarTime(time) {
   return [hours, minutes];
 }
 
-function getEventTime(event, end = false) {
-  const explicitTime = end ? event.endTime : event.startTime;
-  if (explicitTime) return explicitTime;
-  const displayTime = event.time?.split("-")[end ? 1 : 0]?.trim();
+function getEventTime(event) {
+  if (event.startTime) return event.startTime;
+  const displayTime = event.time?.split("-")[0]?.trim();
   return displayTime || "09:00";
+}
+
+function getEventEnd(event) {
+  const date = new Date(event.endDate || event.date);
+  const time = event.endTime || event.time?.split("-")[1]?.trim();
+  if (time) return { date, time };
+
+  const [hours, minutes] = parseCalendarTime(getEventTime(event));
+  date.setUTCHours(hours + 1, minutes, 0, 0);
+  const endTime = `${String(date.getUTCHours()).padStart(2, "0")}:${String(date.getUTCMinutes()).padStart(2, "0")}`;
+  return { date, time: endTime };
 }
 
 function formatCalendarDate(date, time) {
@@ -126,13 +136,13 @@ function formatCalendarDate(date, time) {
 
 function encodeCalendarEvent(event, siteUrl) {
   const startTime = getEventTime(event);
-  const endTime = getEventTime(event, true);
+  const end = getEventEnd(event);
   const start = formatCalendarDate(event.date, startTime);
-  const end = formatCalendarDate(event.endDate || event.date, endTime);
+  const endDate = formatCalendarDate(end.date, end.time);
   const details = [event.summary, siteUrl].filter(Boolean).join("\n\n");
   const location = [event.location, event.address].filter(Boolean).join(", ");
 
-  return { start, end, details, location };
+  return { start, end: endDate, details, location };
 }
 
 export function getGoogleCalendarUrl(event, siteUrl) {
@@ -154,8 +164,9 @@ export function getOutlookCalendarUrl(event, siteUrl) {
   const start = new Date(event.date);
   const [startHours, startMinutes] = parseCalendarTime(getEventTime(event));
   start.setUTCHours(startHours, startMinutes, 0, 0);
-  const end = new Date(event.endDate || event.date);
-  const [endHours, endMinutes] = parseCalendarTime(getEventTime(event, true));
+  const eventEnd = getEventEnd(event);
+  const end = new Date(eventEnd.date);
+  const [endHours, endMinutes] = parseCalendarTime(eventEnd.time);
   end.setUTCHours(endHours, endMinutes, 0, 0);
   const params = new URLSearchParams({
     path: "/calendar/action/compose",
@@ -187,9 +198,9 @@ function escapeIcsText(value) {
 
 export function getAppleCalendarIcs(event, siteUrl) {
   const startTime = getEventTime(event);
-  const endTime = getEventTime(event, true);
+  const end = getEventEnd(event);
   const start = formatIcsDate(event.date, startTime);
-  const end = formatIcsDate(event.endDate || event.date, endTime);
+  const endDate = formatIcsDate(end.date, end.time);
   const location = [event.location, event.address].filter(Boolean).join(", ");
   const description = [event.summary, siteUrl].filter(Boolean).join("\n\n");
 
@@ -202,7 +213,7 @@ export function getAppleCalendarIcs(event, siteUrl) {
     `UID:${escapeIcsText(event.slug)}@lwibc.com`,
     `DTSTAMP:${formatIcsDate(new Date(), "00:00")}Z`,
     `DTSTART;TZID=America/New_York:${start}`,
-    `DTEND;TZID=America/New_York:${end}`,
+    `DTEND;TZID=America/New_York:${endDate}`,
     `SUMMARY:${escapeIcsText(event.title)}`,
     `DESCRIPTION:${escapeIcsText(description)}`,
     `LOCATION:${escapeIcsText(location)}`,
