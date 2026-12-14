@@ -5,7 +5,7 @@ logo: "/uploads/ministries/womens-ministry.webp"
 summary: "Empowering women to grow in faith, build meaningful relationships, and serve God with their unique gifts and calling."
 coordinator: "Brooke Mullins"
 contact: "RDMinistries2021@gmail.com"
-schedule: "Fellowship: 4th Friday of each month, 7:00 PM"
+schedule: "4th Friday of each month, 7:00 PM"
 order: 3
 draft: false
 ---
