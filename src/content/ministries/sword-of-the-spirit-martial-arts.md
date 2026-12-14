@@ -3,11 +3,11 @@ name: "Sword of the Spirit Martial Arts"
 slug: "sword-of-the-spirit-martial-arts"
 logo: "/uploads/ministries/sword-of-the-spirit-logo.webp"
 background: "/uploads/ministries/iron.jpg"
-flyer: "/uploads/ministries/sword-of-spirit-flyer.pdf"
+flyer: "/uploads/ministries/sword-of-spirit-flyer-new.pdf"
 summary: "Developing disciplined, confident, and capable martial artists through practical training, physical conditioning, character development, and a foundation of Christian principles."
 coordinator: "Pastor Ricky Mullins"
 contact: "RDMinistries2021@gmail.com"
-schedule: "TBD"
+schedule: "Every Thursday at 7:00 PM"
 order: 4
 draft: false
 ---
@@ -46,7 +46,7 @@ We combine traditional and modern martial arts techniques with a strong foundati
 
 Train with purpose. Grow in faith. Live with impact.
 
-**All ages and levels are welcome.**
+**All levels are welcome. Ages 8-13**
 
 ## Theme Verse
 

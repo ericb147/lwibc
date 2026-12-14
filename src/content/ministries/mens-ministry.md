@@ -6,7 +6,7 @@ background: "/uploads/ministries/iron.jpg"
 summary: "Equipping men to be spiritual leaders in the home and church through the study of the King James Bible, fellowship, and diligent service."
 coordinator: "Pastor Ricky Mullins"
 contact: "RDMinistries2021@gmail.com"
-schedule: "Bible and Black Coffee: 2nd Saturday 7:00 AM"
+schedule: "2nd Saturday 7:00 AM"
 order: 2
 draft: false
 ---
